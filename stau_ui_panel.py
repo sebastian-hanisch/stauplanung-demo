@@ -44,7 +44,7 @@ def render_strategy_panel(prefix, outcome, outcomes, inst, limits):
 
 
 def render_exact_panel(prefix, inst, limits, outcome, long_run=False):
-    """Exakt-Tab: Beweislage (bewiesen optimal, Intervall, keine zulässige Stauung), Optimum und Bay-Bild. `long_run` = das Ergebnis stammt aus dem langen Zeitlimit."""
+    """Exakt-Tab: Lösungsstatus (bewiesen optimal, Intervall, keine zulässige Stauung), Optimum und Bay-Bild. `long_run` = das Ergebnis stammt aus dem langen Zeitlimit."""
     res = outcome.exact
     limit = C.EXACT_LONG_LIMIT_SECONDS if long_run else C.EXACT_LIVE_LIMIT_SECONDS
     if res.status == "infeasible":

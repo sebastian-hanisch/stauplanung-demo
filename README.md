@@ -29,7 +29,7 @@ B = ⌊p·Gesamtgewicht·(C − 1)/100⌋. **Kranspiele = Container + 2 × Umsta
 Alle Verfahren stauen dieselben Container; Referenz aller Vergleiche ist **Gewicht zuerst**.
 
 - **Zielhafen zuerst**: nach Zielhafen sortiert, der fernste unten. Null Umstauungen, Schwerpunkt deutlich über dem tiefstmöglichen (das Gewicht spielt keine Rolle); unterhalb 100 % Grenze zulässig nur, wenn die Sortierung zufällig passt.
-- **Gewicht zuerst**: schwerste unten. Der tiefstmögliche Schwerpunkt (bewiesen gegen Brute Force und eine analytische Untergrenze).
+- **Gewicht zuerst**: schwerste unten. Der tiefstmögliche Schwerpunkt (bewiesen gegen Brute Force und eine analytische untere Schranke).
 - **Sortieren + Reparatur** (eigene Heuristik): Start bei der Zielhafen-Sortierung, dann Tausche, die den Schwerpunkt unter die Grenze bringen und dabei möglichst wenig Umstauungen kosten;
   inkrementell gerechnet (identisch zur naiven Fassung, 7,5-mal schneller). Sie kann die Grenze verfehlen (dann steht „Grenze verletzt“) und ist in seltenen Fällen schlechter als Gewicht zuerst.
 - **Exakt (CP-SAT)**: die kleinste Zahl von Umstauungen, die beide Grenzen einhält; Zeitlimit 4 s live, 30 s auf Knopfdruck. Ein Optimum von 0 ist per Definition bewiesen (kein Löser nötig);
@@ -49,7 +49,7 @@ Bay 8 × 6, Füllgrad 90 %, 5 Zielhäfen, Seitenneigung 2 %; Vorab-Messreihe in 
 | **Was kostet die Optimierung?** | Kurve über die Grenze 0 / 10 / 20 / 30 / 50 / 75 / 100 %: **Exakt 2,6 / 0 / 0,1 / 0 / 0 / 0 / 0**, Reparatur 5,9 / 3,6 / 2,4 / 1,1 / 0,75 / 0,25 / 0 (Mittel über 8 Listen, 2 s Limit). Ab etwa 10 % der Grenze ist die Stabilität praktisch kostenlos; die Kante liegt bei 0 %. |
 | **Lohnt sich der exakte Löser?** | Gegen Gewicht zuerst immer (26,3 gegen 0 bei 30 %). Gegen die Reparatur: 1,6 gegen 0 bei 30 % im Mittel, klar aber klein; die großen Lücken bestehen zu den einfachen Regeln. |
 | **Wie weit reicht der Löser?** | 96 Container (12 × 8) bei 50 %: Median 1,3 s, alle bewiesen. Bei 0 % bleibt ein großer Teil der Listen im Limit unbewiesen (13 von 20 bei 2 s); dort steht ein Intervall. |
-| **Ist die Reparatur zuverlässig?** | Nein: in etwa 10 % vergleichbarer Zufallsfälle verfehlt sie die Grenze (immer an einem echten lokalen Ende), und in 1 von 186 Fällen ist sie schlechter als Gewicht zuerst. Die Tests halten das fest. |
+| **Ist die Reparatur zuverlässig?** | Nein: in etwa 10 % vergleichbarer Zufallsfälle verfehlt sie die Grenze (immer in einem echten lokalen Optimum), und in 1 von 186 Fällen ist sie schlechter als Gewicht zuerst. Die Tests halten das fest. |
 | **Presets** | Eine gemeinsame Ladeliste (Seed 31) für alle fünf; jede Kennzahl zwischen dem 10. und 90. Perzentil der Grundgesamtheit. „Am Limit“ liegt bei 0 %, nicht bei 10 %: bei 10 % ist das Optimum im Mittel nur 0,2. |
 
 ## Ehrliche Grenzen
@@ -70,7 +70,7 @@ Delta, nicht grün).
 **Das Urteil kennt drei Zustände.** „Besser“, „schlechter“ und „kein klarer Unterschied“ (größer als zwei Standardfehler der gepaarten Differenz), jeweils mit dem Anteil der Ladelisten, in denen
 es umgekehrt ist, und der Verteilung (besser / gleich / schlechter, Median gegen Mittel). Nur Ladelisten, in denen beide Verfahren zulässig sind, gehen ein.
 
-**Beweislage vor Wert.** Der Exakt-Wert trägt „≤“, wenn das Optimum nicht bewiesen ist, und das Intervall steht im Tooltip. Ein „Optimum 0“ braucht keinen Löser; die Kante der Kurve
+**Lösungsstatus vor Wert.** Der Exakt-Wert zeigt „≤“, wenn das Optimum nicht bewiesen ist, und das Intervall steht im Tooltip. Ein „Optimum 0“ braucht keinen Löser; die Kante der Kurve
 wird an bewiesenen und offenen Punkten sichtbar gemacht.
 
 **„Am Limit“ wurde nach der Messung verschoben.** Der Plan sah 10 % vor; gemessen ist das Optimum dort im Mittel 0,2 und meist 0. Erst bei 0 % (nur der tiefste Schwerpunkt) kostet auch das
@@ -87,7 +87,7 @@ unabhängig; die anderen stehen mit Abstand zur Schwelle.
 
 `python -m pytest tests/ -v` – 1278 Tests, rund 9 Minuten. Zusammensetzung:
 
-- **Regeln:** Umstauungen nach Formel gegen eine Simulation des Löschens Hafen für Hafen (300 Zufallsstapel), Gewicht zuerst gegen Brute Force und eine analytische Untergrenze, Zielhafen zuerst
+- **Regeln:** Umstauungen nach Formel gegen eine Simulation des Löschens Hafen für Hafen (300 Zufallsstapel), Gewicht zuerst gegen Brute Force und eine analytische untere Schranke, Zielhafen zuerst
   gegen das Brute-Force-Minimum, inkrementelle gegen naive Reparatur (120 Listen).
 - **Exakt:** CP-SAT gegen Brute Force auf 300 Kleinstlisten (davon 100 mit strenger Grenze, mit Prüfung, dass positive Optima vorkommen), Unzulässigkeit, Grenzen inklusive, „Optimum ≤ jede Regel“,
   Monotonie in der Grenze, Zeitlimit-Pfade mit ersetztem Löser.

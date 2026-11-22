@@ -4,7 +4,7 @@ Modell: Zellen (Stapel c, Lage t) x Container-Typen k (Zielhafen x Gewichtsklass
 Typ, Schwerpunkt- und Seitenneigungs-Grenze als lineare Bedingungen. Umstauungen: `b[c,t,p]` = 1, wenn unter Lage t ein Container mit Zielhafen p steht, `r[c,t,p]` >= b + [Container in
 (c,t) hat Zielhafen > p] - 1, Zielfunktion Summe r (entspricht `stau_rules.restows`, im Test gegengeprüft).
 
-Ergebnisse tragen ihre Beweislage: `optimal` (bewiesen), `feasible` (Plan da, Optimum nicht bewiesen: Intervall [untere Schranke, Wert]), `infeasible` (bewiesen: keine zulässige Stauung),
+Ergebnisse nennen ihren Lösungsstatus: `optimal` (bewiesen), `feasible` (Plan da, Optimum nicht bewiesen: Intervall [untere Schranke, Wert]), `infeasible` (bewiesen: keine zulässige Stauung),
 `unknown` (im Zeitlimit weder Plan noch Beweis). Nie wird ein unbewiesener Wert als Optimum ausgegeben. Ein Wert von 0 ist per Definition bewiesen (untere Schranke 0)."""
 
 import math
