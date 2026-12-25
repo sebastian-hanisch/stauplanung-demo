@@ -44,19 +44,19 @@ Bay 8 × 6, Füllgrad 90 %, 5 Zielhäfen, Seitenneigung 2 %; Vorab-Messreihe in 
 
 | Frage | Befund |
 |---|---|
-| **Wie viel kostet Gewicht zuerst?** | 23 bis 27 Umstauungen (5 Häfen), bis 30 bei 7 Häfen; unabhängig von der Grenze. |
+| **Wie viel kostet Gewicht zuerst?** | Bei 5 Häfen im Mittel 26,3 Umstauungen (20 Listen; 8 Listen: 23,1), einzelne Listen 16 bis 36; bei 7 Häfen im Mittel 30,3 (20 Listen). Unabhängig von der Grenze. |
 | **Warum nicht einfach nach Zielhafen?** | Unterhalb 100 % Grenze ist der Plan in **20 von 20** Ladelisten unzulässig. |
-| **Was kostet die Optimierung?** | Kurve über die Grenze 0 / 10 / 20 / 30 / 50 / 75 / 100 %: **Exakt 2,6 / 0 / 0,1 / 0 / 0 / 0 / 0**, Reparatur 5,9 / 3,6 / 2,4 / 1,1 / 0,75 / 0,25 / 0 (Mittel über 8 Listen, 2 s Limit). Ab etwa 10 % der Grenze ist die Stabilität praktisch kostenlos; die Kante liegt bei 0 %. |
-| **Lohnt sich der exakte Löser?** | Gegen Gewicht zuerst immer (26,3 gegen 0 bei 30 %). Gegen die Reparatur: 1,6 gegen 0 bei 30 % im Mittel, klar aber klein; die großen Lücken bestehen zu den einfachen Regeln. |
+| **Was kostet die Optimierung?** | Kurve über die Grenze 0 / 10 / 20 / 30 / 50 / 75 / 100 %: **Exakt 2,6 / 0 / 0 / 0 / 0 / 0 / 0**, Reparatur 5,9 / 3,6 / 2,4 / 1,1 / 0,75 / 0,25 / 0 (Mittel über 8 Listen; Löser mit 10 s Limit, bei 0 % sind 6 von 8 Listen bewiesen, sonst alle). Ab etwa 10 % der Grenze ist die Stabilität praktisch kostenlos; die Kante liegt bei 0 %. |
+| **Lohnt sich der exakte Löser?** | Gegen Gewicht zuerst immer (26,3 gegen 0 bei 30 %). Gegen die Reparatur: 1,6 gegen 0 bei 30 % im Mittel (20 Listen), klar aber klein; die großen Lücken bestehen zu den einfachen Regeln. |
 | **Wie weit reicht der Löser?** | 96 Container (12 × 8) bei 50 %: Median 1,3 s, alle bewiesen. Bei 0 % bleibt ein großer Teil der Listen im Limit unbewiesen (13 von 20 bei 2 s); dort steht ein Intervall. |
-| **Ist die Reparatur zuverlässig?** | Nein: in etwa 10 % vergleichbarer Zufallsfälle verfehlt sie die Grenze (immer in einem echten lokalen Optimum), und in 1 von 186 Fällen ist sie schlechter als Gewicht zuerst. Die Tests halten das fest. |
+| **Ist die Reparatur zuverlässig?** | Nein: über 210 Zufallslisten im Reglerbereich verfehlt sie die Grenze in 5 von 194 Fällen, in denen Gewicht zuerst sie einhält (dann jeweils in einem lokalen Ende: kein Tausch senkt den Schwerpunkt, ohne die Seitenneigung zu verletzen), und in 1 von 186 Fällen ist sie schlechter als Gewicht zuerst. Die Tests sichern Grenzen dafür (höchstens 10 % bzw. 3 %). |
 | **Presets** | Eine gemeinsame Ladeliste (Seed 31) für alle fünf; jede Kennzahl zwischen dem 10. und 90. Perzentil der Grundgesamtheit. „Am Limit“ liegt bei 0 %, nicht bei 10 %: bei 10 % ist das Optimum im Mittel nur 0,2. |
 
 ## Ehrliche Grenzen
 
 - **Ein Bay, ein Ladehafen.** Kein Zu- und Aussteigen unterwegs, keine Reefer-Steckdosen, kein 20/40-Fuß-Unterschied, kein Gefahrgut, keine Stapelgewichtsgrenze, keine Lukendeckel.
 - **Stabilität als Summe Gewicht × Lage plus Seitenmoment**, keine Klassifikationsrechnung eines Schiffs. Die Kranspiele je Stunde sind eine Annahme.
-- **Die Reparatur-Heuristik ist meine eigene Konstruktion**; der Abstand zum Optimum ist klein (0,5 bis 3 Umstauungen) und wird so erzählt.
+- **Die Reparatur-Heuristik ist meine eigene Konstruktion**; ihr Abstand zum Optimum ist im Mittel (8 Listen) 0,25 bis 1,1 Umstauungen bei 30 bis 75 % der Grenze, 2,4 bei 20 % und 3,3 bis 3,6 bei 0 und 10 %.
 - Alle Zahlen sind **Größenordnungen aus einer Simulation mit zufälligen Ladelisten, keine Messung an echten Bay-Plänen.**
 
 ## Design-Entscheidungen und Funde
@@ -98,8 +98,6 @@ unabhängig; die anderen stehen mit Abstand zur Schwelle.
 - **PDF:** Inhalt Zelle für Zelle, genaue Sonderzeichen (fpdf2 stürzt bei „–“, „€“ und Emoji ab), Abschnitte nicht über Seitenumbrüche zerteilt.
 - **End-to-End (AppTest):** Skelett und Footer, jedes Preset, Permalink, alle Regler an Min und Max, größtes und kleinstes Bay, Exakt ohne Plan und nicht bewiesen, Stichprobe und Kurve, Urteil in
   allen Zuständen, Exakt-Tab.
-
-Zusätzlich wurde jedes Modul mit **eingebauten Fehlern** geprüft (über 300 Stück); die verbleibenden Überlebenden sind nachweislich gleichwertig oder betreffen reine Seitenumbruch-Schutzabstände.
 
 ## Dateistruktur
 

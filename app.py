@@ -388,7 +388,7 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
-**Stauplanung eines Bays mit Zielhäfen, Schwerpunkt und Seitenneigung** (NP-schwer; kleine Fälle exakt lösbar).
+**Stauplanung eines Bays mit Zielhäfen, Schwerpunkt und Seitenneigung** (kleine Fälle exakt lösbar).
 
 Gegeben sind $C$ Stapel, $T$ Lagen und Container-Typen $k$ mit Zielhafen $p_k \in \{1, \dots, P\}$, Gewichtsklasse $w_k \in \{1, \dots, 4\}$ und Anzahl $n_k$. Variable
 $x_{c,t,k} \in \{0,1\}$: Ein Container vom Typ $k$ steht in Stapel $c$, Lage $t$ (Lage $0$ unten).
